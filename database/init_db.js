@@ -1,4 +1,3 @@
-import query from "pg/lib/native/query";
 import pool from "../src/db.js"
 const createTables =async() =>{
     try{
@@ -9,8 +8,7 @@ const createTables =async() =>{
             email VARCHAR(255) UNIQUE NOT NULL,
                password_hash TEXT NOT NULL,
     phone VARCHAR(30),
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-);`);
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP);`);
             await pool.query(`
 
             CREATE TABLE IF NOT EXISTS items (
@@ -23,8 +21,7 @@ const createTables =async() =>{
             item_date DATE NOT NULL,
             status VARCHAR(20) NOT NULL CHECK (status IN ('lost', 'found', 'claimed', 'returned')),
             contact_phone VARCHAR(30),
-            created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-);`);
+            created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP);`);
             await pool.query(`
             CREATE TABLE IF NOT EXISTS claims (
             id SERIAL PRIMARY KEY,
@@ -34,8 +31,7 @@ const createTables =async() =>{
             status VARCHAR(20) NOT NULL DEFAULT 'pending'
             CHECK (status IN ('pending', 'approved', 'rejected')),
             created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            UNIQUE (item_id, claimant_id)
-);`);
+            UNIQUE (item_id, claimant_id));`);
             await pool.query(`
             CREATE INDEX IF NOT EXISTS idx_items_status ON items(status);`)
             await pool.query(`

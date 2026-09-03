@@ -1,6 +1,7 @@
 import express from "express";
 import "dotenv/config";
 import pool from "./db.js";
+import init_db from "../database/init_db.js"
 
 import authRoutes from "./routes/auth.js";
 import userRoutes from "./routes/users.js";
@@ -57,6 +58,7 @@ app.use((error, req, res, next) => {
 
 async function startServer() {
   try {
+     await init_db()
     await pool.query("SELECT 1");
     console.log("PostgreSQL connected");
 
